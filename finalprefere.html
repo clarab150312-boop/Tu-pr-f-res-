@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tu préfères ?💩 </title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 50px;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            max-width: 500px;
+            margin: auto;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .option {
+            background-color: #ffcc70;
+        }
+        .next {
+            background-color: #70a1ff;
+            color: white;
+            display: inline-block;
+        }
+
+        /* petit bonus propre */
+        .card button {
+            min-width: 150px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Tu préfères? </h1>
+        <p id="question">Clique sur le bouton pour commencer !</p>
+
+         <button id="btnA" class="option" onclick="choix('A')" style="display:none;">Option A</button>
+         <button id="btnB" class="option" onclick="choix('B')" style="display:none;">Option B</button>
+
+      <br>
+
+        <button class="next" onclick="nouvelleQuestion()">Nouvelle question</button>
+
+        <button class="next" onclick="partagerSite()">
+            Partager 🔗
+        </button>
+    </div>
+
+<script>
+const questions = [
+    ["Boire de l'eau de mer", "Boire de l'eau salé"],
+    ["parler avec un accent allemand", "Parler avec un accent russe"],
+    ["Avoir les pieds a la place des mains", "avoir les mains a la place des pieds"],
+    ["Gagner 1 million parce que t'as braqué une banque", "gagner au loto mais seulement 3 euros"],
+    ["Avoir un dauphin", "Avoir un dos fin"]
+];
+
+function nouvelleQuestion() {
+    let random = Math.floor(Math.random() * questions.length);
+
+    document.getElementById("question").innerText =
+        "Tu préfères : " + questions[random][0] +
+        " OU " + questions[random][1] + " ?";
+
+    document.getElementById("btnA").style.display = "inline-block";
+    document.getElementById("btnB").style.display = "inline-block";
+}
+
+function choix(reponse) {
+    alert("Ok ok " + reponse + " je note...✒️👀");
+}
+
+function partagerSite() {
+    const url = window.location.href;
+
+    if (navigator.share) {
+        navigator.share({
+            title: "secret tkt 💩 ",
+            text: "clique sur le lien.( clique tkt😇)",
+            url: url
+        });
+    } else {
+        navigator.clipboard.writeText(url);
+        alert("Lien copié ! Partage-le maintenant👀 (je te surveille)");
+    }
+}
+</script>
+
+</body>
+</html>
